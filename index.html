@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chelsy Shankiri — Cybersecurity & Networking</title>
+  <style>
+    /* ── Reset & Base ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0a;
+      --surface: #131313;
+      --surface2: #1a1a1a;
+      --border: #222;
+      --cyan: #00e5cc;
+      --cyan-dim: rgba(0,229,204,0.12);
+      --cyan-glow: rgba(0,229,204,0.25);
+      --text: #f0f0f0;
+      --text-muted: #666;
+      --text-secondary: #999;
+      --radius: 14px;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Google Fonts ─────────────────────────────── */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+    /* ── Scrollbar ────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+
+    /* ── Nav ──────────────────────────────────────── */
+    nav {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 100;
+      background: rgba(19,19,19,0.85);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 10px 24px;
+      display: flex; align-items: center; gap: 32px;
+    }
+    nav .nav-logo {
+      font-family: var(--font-mono);
+      color: var(--cyan);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+    }
+    nav .nav-links { display: flex; gap: 24px; align-items: center; }
+    nav .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+    nav .nav-links a:hover { color: var(--text); }
+    nav .nav-status {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 12px; color: var(--text-secondary);
+    }
+    nav .status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 6px var(--cyan);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ── Hero ─────────────────────────────────────── */
+    #home {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 120px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    #home::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,229,204,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tags {
+      display: flex; gap: 10px; margin-bottom: 28px;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .hero-tag {
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--surface);
+    }
+    .hero-tag.active { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-dim); }
+    .hero-name {
+      font-size: clamp(48px, 8vw, 90px);
+      font-weight: 900;
+      line-height: 1;
+      text-align: center;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+    .hero-role {
+      font-size: clamp(32px, 5vw, 60px);
+      font-weight: 800;
+      color: var(--text-muted);
+      text-align: center;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .hero-desc {
+      max-width: 520px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .hero-desc strong { color: var(--text); font-weight: 600; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      padding: 13px 26px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+      transition: background 0.2s, transform 0.15s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary:hover { background: var(--cyan); transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      padding: 13px 26px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-1px); }
+
+    /* ── Command Palette ──────────────────────────── */
+    .palette-wrap {
+      margin-top: 56px;
+      width: 100%;
+      max-width: 560px;
+      position: relative;
+    }
+    .palette-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      text-align: center;
+      letter-spacing: 0.08em;
+    }
+    .palette-bar {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .palette-bar:focus-within {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px var(--cyan-dim);
+    }
+    .palette-icon { color: var(--text-muted); flex-shrink: 0; }
+    .palette-input {
+      flex: 1;
+      background: none; border: none; outline: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+    .palette-input::placeholder { color: var(--text-muted); }
+    .palette-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .palette-dropdown {
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: none;
+      z-index: 50;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .palette-dropdown.open { display: block; }
+    .palette-cmd {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 16px;
+      cursor: pointer;
+      transition: background 0.15s;
+      font-size: 13px;
+    }
+    .palette-cmd:hover, .palette-cmd.active {
+      background: var(--cyan-dim);
+    }
+    .palette-cmd:hover .cmd-label, .palette-cmd.active .cmd-label { color: var(--cyan); }
+    .cmd-icon { font-size: 15px; width: 20px; text-align: center; flex-shrink: 0; }
+    .cmd-label { font-family: var(--font-mono); color: var(--text-secondary); flex: 1; }
+    .cmd-desc { font-size: 11px; color: var(--text-muted); }
+    .palette-sep {
+      height: 1px; background: var(--border);
+      margin: 0;
+    }
+
+    /* ── Section shared ───────────────────────────── */
+    section { padding: 80px 24px; max-width: 1000px; margin: 0 auto; }
+    .section-heading {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 40px;
+    }
+    .section-heading .icon { font-size: 20px; }
+    .section-heading h2 { font-size: 22px; font-weight: 700; }
+    .section-heading .see-all {
+      margin-left: auto;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex; align-items: center; gap: 4px;
+      transition: color 0.2s;
+    }
+    .section-heading .see-all:hover { color: var(--cyan); }
+
+    /* ── About ────────────────────────────────────── */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .about-left { display: flex; flex-direction: column; gap: 16px; }
+    .about-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+    }
+    .about-photo-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; color: var(--text-muted); font-size: 13px;
+    }
+    .about-photo-placeholder .avatar-big { font-size: 64px; }
+    .about-status-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .about-status-icon {
+      width: 42px; height: 42px;
+      background: var(--surface2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      position: relative;
+    }
+    .about-status-icon .dot {
+      position: absolute; top: 6px; right: 6px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 6px var(--cyan);
+    }
+    .about-status-title { font-weight: 700; font-size: 15px; }
+    .about-status-sub { font-size: 12px; color: var(--text-muted); }
+
+    .about-right h2 {
+      font-size: 28px; font-weight: 800; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .about-right p { color: var(--text-secondary); font-size: 15px; line-height: 1.8; margin-bottom: 16px; }
+    .about-right p strong { color: var(--text); font-weight: 600; }
+    .exp-title { font-size: 16px; font-weight: 700; margin: 28px 0 16px; }
+    .exp-item {
+      display: flex; justify-content: space-between; align-items: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+      gap: 16px;
+    }
+    .exp-item-title { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+    .exp-item-org { font-size: 13px; color: var(--text-muted); }
+    .exp-item-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--surface2);
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .edu-card-degree { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+    .edu-card-school { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+    .edu-card-year {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+    }
+
+    /* ── Social Cards ─────────────────────────────── */
+    #connect { padding-top: 0; }
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 12px;
+    }
+    .social-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .social-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .social-card.featured {
+      grid-row: span 2;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      min-height: 200px;
+      background: var(--surface2);
+    }
+    .social-card-icon {
+      width: 36px; height: 36px;
+      background: var(--surface2);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+    .social-card-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .social-card-sub { font-size: 12px; color: var(--text-muted); }
+    .social-card-arrow {
+      position: absolute; top: 18px; right: 18px;
+      font-size: 16px; color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .social-card:hover .social-card-arrow { color: var(--cyan); }
+    .featured-globe { font-size: 36px; margin-bottom: 16px; }
+    .featured-dot {
+      position: absolute; top: 18px; right: 18px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* ── Projects ─────────────────────────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .project-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .project-card.featured { border-color: rgba(0,229,204,0.3); }
+    .project-card.featured .project-title { color: var(--cyan); }
+    .project-meta {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+    .project-sep { opacity: 0.4; }
+    .project-title { font-weight: 700; font-size: 15px; line-height: 1.4; }
+    .project-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.7; flex: 1; }
+    .project-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .project-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--surface2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .project-desc-wrap { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .project-desc-clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .project-desc-clamped.expanded {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
+    .read-more-btn {
+      background: none; border: none; cursor: pointer;
+      font-size: 12px; font-weight: 600;
+      color: var(--cyan); padding: 0;
+      text-align: left; width: fit-content;
+      font-family: var(--font-mono);
+      letter-spacing: 0.03em;
+      transition: opacity 0.2s;
+    }
+    .read-more-btn:hover { opacity: 0.7; }
+    .project-read {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+    .project-card:hover .project-read { color: var(--cyan); }
+
+    /* ── Skills ───────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .skill-group-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .skill-pill:hover { border-color: var(--cyan); color: var(--cyan); }
+    .skill-pill.highlight { border-color: rgba(0,229,204,0.4); color: var(--cyan); background: var(--cyan-dim); }
+
+    /* ── Experience Section ───────────────────────── */
+    #experience { padding-top: 0; }
+    .readme-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .readme-topbar {
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .readme-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .readme-dot.r { background: #ff5f57; }
+    .readme-dot.y { background: #febc2e; }
+    .readme-dot.g { background: #28c840; }
+    .readme-filename {
+      margin-left: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .readme-body {
+      padding: 20px 24px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--text-secondary);
+    }
+    .readme-body .rm-h1 { color: var(--text); font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .readme-body .rm-h2 { color: var(--cyan); font-size: 13px; margin: 12px 0 4px; }
+    .readme-body .rm-li::before { content: ''; }
+    .readme-body .rm-li { padding-left: 4px; }
+    .readme-body .rm-li span { color: var(--text-muted); }
+    .readme-body .rm-li strong { color: var(--text); font-weight: 600; }
+
+    .exp-cards { display: flex; flex-direction: column; gap: 16px; }
+    .exp-full-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      transition: border-color 0.2s;
+    }
+    .exp-full-card:hover { border-color: var(--cyan); }
+    .exp-full-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 14px; gap: 16px;
+    }
+    .exp-full-left { display: flex; align-items: flex-start; gap: 14px; }
+    .exp-full-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .exp-full-role { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
+    .exp-full-org { font-size: 13px; color: var(--text-muted); }
+    .exp-full-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border: 1px solid rgba(0,229,204,0.2);
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .exp-full-bullets { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .exp-full-bullets li {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      padding-left: 16px;
+      position: relative;
+    }
+    .exp-full-bullets li::before {
+      content: '▸';
+      position: absolute; left: 0;
+      color: var(--cyan);
+      font-size: 11px;
+      top: 2px;
+    }
+    .exp-full-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+
+    /* ── Certs ────────────────────────────────────── */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex; align-items: center; gap: 14px;
+      transition: border-color 0.2s;
+    }
+    .cert-card:hover { border-color: var(--cyan); }
+    .cert-badge {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--surface2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .cert-name { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+    .cert-issuer { font-size: 12px; color: var(--text-muted); }
+    .cert-date {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+    .cert-expected { color: var(--text-muted); }
+
+    /* ── Contact ──────────────────────────────────── */
+    #contact {
+      padding: 80px 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 64px 40px;
+      text-align: center;
+    }
+    .contact-box h2 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 900;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .contact-box p { color: var(--text-secondary); font-size: 15px; margin-bottom: 32px; }
+    .contact-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── Footer ───────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      max-width: 1000px;
+      margin: 0 auto;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    footer .footer-links { display: flex; gap: 20px; }
+    footer .footer-links a:hover { color: var(--cyan); transition: color 0.2s; }
+
+    /* ── Responsive ───────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 8px 16px; gap: 16px; }
+      nav .nav-links { display: none; }
+      #about .about-grid { grid-template-columns: 1fr; }
+      .social-grid { grid-template-columns: 1fr 1fr; }
+      .social-card.featured { grid-column: span 2; grid-row: span 1; min-height: auto; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid, .certs-grid { grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .contact-box { padding: 40px 24px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+
+    /* ── Animations ───────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.6s ease forwards; }
+    .fade-up:nth-child(2) { animation-delay: 0.1s; }
+    .fade-up:nth-child(3) { animation-delay: 0.2s; }
+    .fade-up:nth-child(4) { animation-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ── -->
+  <nav>
+    <span class="nav-logo">chelsy.sh</span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Networking</a>
+      <a href="#cyber-projects">Cybersecurity</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-status">
+      <div class="status-dot"></div>
+      Open to Work
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section id="home">
+    <div class="hero-tags fade-up">
+      <span class="hero-tag active">Open to Work</span>
+      <span class="hero-tag">Based in NJ, USA</span>
+      <span class="hero-tag">Remote Friendly</span>
+    </div>
+    <h1 class="hero-name fade-up">Hello, I'm Chelsy.</h1>
+    <p class="hero-role fade-up">Cybersecurity Engineer.</p>
+    <p class="hero-desc fade-up">
+      I build <strong>secure</strong>, <strong>resilient</strong>, and <strong>scalable</strong> network systems.
+      Specializing in threat detection, incident response, and security-focused application development.
+    </p>
+    <div class="hero-cta fade-up">
+      <a href="#contact" class="btn-primary">Connect with me ↗</a>
+      <button class="btn-secondary" onclick="copyEmail()">
+        <span id="copy-icon">⎘</span> <span id="copy-label">Copy Email</span>
+      </button>
+    </div>
+
+    <!-- Command Palette -->
+    <div class="palette-wrap fade-up">
+      <p class="palette-label">// QUICK NAVIGATE</p>
+      <div class="palette-bar">
+        <span class="palette-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </span>
+        <input
+          class="palette-input"
+          id="paletteInput"
+          type="text"
+          placeholder="Type a command..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <span class="palette-hint">ESC to close</span>
+      </div>
+      <div class="palette-dropdown" id="paletteDropdown">
+        <div class="palette-cmd" data-action="about">
+          <span class="cmd-icon">👤</span>
+          <span class="cmd-label">whoami</span>
+          <span class="cmd-desc">About Chelsy →</span>
+        </div>
+        <div class="palette-sep"></div>
+        <div class="palette-cmd" data-action="experience">
+          <span class="cmd-icon">💼</span>
+          <span class="cmd-label">experience</span>
+          <span class="cmd-desc">Work history →</span>
+        </div>
+        <div class="palette-sep"></div>
+        <div class="palette-cmd" data-action="projects">
+          <span class="cmd-icon">🌐</span>
+          <span class="cmd-label">networking</span>
+          <span class="cmd-desc">Networking projects →</span>
+        </div>
+        <div class="palette-sep"></div>
+        <div class="palette-cmd" data-action="cyber">
+          <span class="cmd-icon">🛡️</span>
+          <span class="cmd-label">cybersecurity</span>
+          <span class="cmd-desc">Cybersecurity projects →</span>
+        </div>
+        <div class="palette-sep"></div>
+        <div class="palette-cmd" data-action="skills">
+          <span class="cmd-icon">⚙️</span>
+          <span class="cmd-label">skills</span>
+          <span class="cmd-desc">Technical skills →</span>
+        </div>
+        <div class="palette-sep"></div>
+        <div class="palette-cmd" data-action="certs">
+          <span class="cmd-icon">🏆</span>
+          <span class="cmd-label">certs</span>
+          <span class="cmd-desc">Certifications →</span>
+        </div>
+        <div class="palette-sep"></div>
+        <div class="palette-cmd" data-action="linkedin">
+          <span class="cmd-icon">💼</span>
+          <span class="cmd-label">linkedin</span>
+          <span class="cmd-desc">View profile ↗</span>
+        </div>
+        <div class="palette-sep"></div>
+        <div class="palette-cmd" data-action="github">
+          <span class="cmd-icon">🐙</span>
+          <span class="cmd-label">github</span>
+          <span class="cmd-desc">View repositories ↗</span>
+        </div>
+        <div class="palette-sep"></div>
+        <div class="palette-cmd" data-action="contact">
+          <span class="cmd-icon">✉️</span>
+          <span class="cmd-label">contact</span>
+          <span class="cmd-desc">Let's connect →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ── -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="about-photo-wrap">
+          <div class="about-photo-placeholder">
+            <span class="avatar-big">👩‍💻</span>
+            <span>Add your photo here</span>
+          </div>
+        </div>
+        <div class="about-status-card">
+          <div class="about-status-icon">
+            🌐
+            <div class="dot"></div>
+          </div>
+          <div>
+            <div class="about-status-title">Open to Work</div>
+            <div class="about-status-sub">Available for Hire</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <h2>☕ About Me</h2>
+        <p>
+          I'm a <strong>Master's in Computer Science</strong> graduate from
+          <strong>New Jersey Institute of Technology</strong>, specializing in
+          Networking and Cybersecurity. Certified in
+          <strong>CCNA</strong>, <strong>AWS Cloud Practitioner</strong>, and
+          <strong>Google Cybersecurity</strong>.
+        </p>
+        <p>
+          My passion lies at the intersection of <strong>network security</strong>
+          and <strong>secure system design</strong> — from building firewall architectures
+          and IDS deployments to developing security-focused full-stack applications.
+          I thrive on turning complex threats into elegant defenses.
+        </p>
+        <p>
+          I've simulated real-world attacks, analyzed network traffic, and built
+          enterprise-grade security infrastructure — all grounded in a hands-on,
+          curiosity-first mindset.
+        </p>
+
+        <div class="exp-title">Education</div>
+        <div class="edu-grid">
+          <div class="edu-card">
+            <div class="edu-card-degree">M.S. Computer Science</div>
+            <div class="edu-card-school">New Jersey Institute of Technology</div>
+            <div class="edu-card-year">Dec 2025</div>
+          </div>
+          <div class="edu-card">
+            <div class="edu-card-degree">B.E. Computer Science</div>
+            <div class="edu-card-school">G. Narayanamma Institute, India</div>
+            <div class="edu-card-year">Jul 2022</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Social / Connect ── -->
+  <section id="connect">
+    <div class="social-grid">
+      <div class="social-card featured">
+        <div class="featured-dot"></div>
+        <div class="featured-globe">🌐</div>
+        <div class="social-card-title">Open to Work</div>
+        <div class="social-card-sub">Available for Hire</div>
+      </div>
+      <a href="https://github.com/chelsyshankirijob-del" target="_blank" class="social-card">
+        <div class="social-card-arrow">↗</div>
+        <div class="social-card-icon">🐙</div>
+        <div class="social-card-title">GitHub</div>
+        <div class="social-card-sub">@chelsyshankirijob-del</div>
+      </a>
+      <a href="https://www.linkedin.com/in/chelsyshankiri" target="_blank" class="social-card">
+        <div class="social-card-arrow">↗</div>
+        <div class="social-card-icon">💼</div>
+        <div class="social-card-title">LinkedIn</div>
+        <div class="social-card-sub">/in/chelsyshankiri</div>
+      </a>
+      <div class="social-card">
+        <div class="social-card-icon">📍</div>
+        <div class="social-card-title">Harrison, NJ</div>
+        <div class="social-card-sub">Remote Available</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Experience ── -->
+  <section id="experience">
+    <div class="section-heading">
+      <span class="icon">💼</span>
+      <h2>Experience</h2>
+    </div>
+
+    <!-- README Card -->
+    <div class="readme-card">
+      <div class="readme-topbar">
+        <div class="readme-dot r"></div>
+        <div class="readme-dot y"></div>
+        <div class="readme-dot g"></div>
+        <span class="readme-filename">README.md — chelsyshankiri</span>
+      </div>
+      <div class="readme-body">
+        <div class="rm-h1"># Hi, I'm Chelsy 👋</div>
+        <div class="rm-h2">## About</div>
+        <div class="rm-li">🎓 &nbsp;<strong>M.S. Computer Science</strong> · New Jersey Institute of Technology</div>
+        <div class="rm-li">🔐 &nbsp;<strong>Focus:</strong> Networking, Cybersecurity &amp; Secure System Design</div>
+        <div class="rm-li">📜 &nbsp;<strong>Certs:</strong> CCNA · AWS Cloud Practitioner · Google Cybersecurity · CompTIA Security+ (exp.)</div>
+        <div class="rm-li">📍 &nbsp;Harrison, NJ &nbsp;|&nbsp; Remote Friendly &nbsp;|&nbsp; Open to Work</div>
+        <div class="rm-h2">## Tech Stack</div>
+        <div class="rm-li">🛡️ &nbsp;<span>Wireshark · pfSense · Security Onion · Splunk · Wazuh · Metasploit · Nmap</span></div>
+        <div class="rm-li">🌐 &nbsp;<span>Cisco IOS · OSPF · VLANs · HSRP · STP · NAT/PAT · Frame-Relay · PPP</span></div>
+        <div class="rm-li">💻 &nbsp;<span>Python · FastAPI · Java · JavaScript · Bash · Apex · Salesforce</span></div>
+        <div class="rm-li">☁️ &nbsp;<span>AWS IAM · Docker · Kubernetes · CI/CD Security</span></div>
+        <div class="rm-h2">## Connect</div>
+        <div class="rm-li">📧 &nbsp;chelsyshankiri.job@gmail.com</div>
+        <div class="rm-li">🔗 &nbsp;linkedin.com/in/chelsyshankiri</div>
+      </div>
+    </div>
+
+    <!-- Experience Cards -->
+    <div class="exp-cards">
+
+      <!-- Rigby -->
+      <div class="exp-full-card">
+        <div class="exp-full-header">
+          <div class="exp-full-left">
+            <div class="exp-full-icon">🤖</div>
+            <div>
+              <div class="exp-full-role">AI &amp; Security Engineer — Capstone</div>
+              <div class="exp-full-org">Rigby Project · New Jersey Institute of Technology</div>
+            </div>
+          </div>
+          <div class="exp-full-date">Sep – Dec 2025</div>
+        </div>
+        <ul class="exp-full-bullets">
+          <li>Built Rigby, a secure AI-powered emotional support chatbot using <strong>FastAPI</strong> and the <strong>Groq LLM API</strong>, applying security-by-design principles to protect sensitive student mental health data.</li>
+          <li>Enforced <strong>token-based authentication</strong>, strict <strong>CORS policies</strong>, and <strong>Pydantic input validation</strong> to mitigate injection and API misuse risks, with FERPA-aligned privacy controls governing all user data flows.</li>
+          <li>Designed session-aware context recall and personalized conversation memory while implementing structured error handling and safe logging practices to eliminate data leakage paths.</li>
+          <li>Hardened backend through <strong>environment-based secret management</strong> and secure API communication with rate-aware, policy-enforced Groq API integration.</li>
+        </ul>
+        <div class="exp-full-tags">
+          <span class="project-tag">FASTAPI</span>
+          <span class="project-tag">GROQ LLM</span>
+          <span class="project-tag">PYTHON</span>
+          <span class="project-tag">SECURITY-BY-DESIGN</span>
+          <span class="project-tag">FERPA</span>
+          <span class="project-tag">REST API</span>
+        </div>
+      </div>
+
+      <!-- Deloitte -->
+      <div class="exp-full-card">
+        <div class="exp-full-header">
+          <div class="exp-full-left">
+            <div class="exp-full-icon">🏢</div>
+            <div>
+              <div class="exp-full-role">Salesforce Developer Intern</div>
+              <div class="exp-full-org">Deloitte · India</div>
+            </div>
+          </div>
+          <div class="exp-full-date">Feb 2022 – Jul 2023</div>
+        </div>
+        <ul class="exp-full-bullets">
+          <li>Collaborated with a cross-functional team to design and implement a <strong>Salesforce CRM application</strong> for tracking customer interactions and sales leads, combining declarative and programmatic development for a seamless user experience.</li>
+          <li>Developed custom <strong>Apex classes and triggers</strong> to automate business logic, enforce data validation, and integrate third-party systems — improving data processing efficiency and reducing manual intervention.</li>
+          <li>Built dynamic, user-friendly interfaces using <strong>Visualforce pages</strong> and <strong>Lightning Web Components (LWC)</strong>, significantly improving accessibility and usability for end users across business units.</li>
+          <li>Participated in sprint planning, code reviews, and UAT cycles in an Agile environment, contributing to on-time delivery of client-facing features.</li>
+        </ul>
+        <div class="exp-full-tags">
+          <span class="project-tag">SALESFORCE</span>
+          <span class="project-tag">APEX</span>
+          <span class="project-tag">LIGHTNING LWC</span>
+          <span class="project-tag">VISUALFORCE</span>
+          <span class="project-tag">SOQL</span>
+          <span class="project-tag">AGILE</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Networking Projects ── -->
+  <section id="projects">
+    <div class="section-heading">
+      <span class="icon">🌐</span>
+      <h2>Networking Projects</h2>
+      <a class="see-all" href="https://github.com/chelsyshankirijob-del" target="_blank">View all projects →</a>
+    </div>
+    <div class="projects-grid">
+
+
+      <!-- NET-1: Enterprise CCNA -->
+      <div class="project-card">
+        <div class="project-meta">
+          <span>2025</span>
+          <span class="project-sep">·</span>
+          <span>🕒 Enterprise Infrastructure</span>
+        </div>
+        <div class="project-title">4-Site Enterprise Network Infrastructure (CCNA Final Project)</div>
+        <div class="project-desc-wrap">
+          <div class="project-desc project-desc-clamped">
+            Designed and implemented a fully operational 4-site enterprise network (HQ Sana'a + branches Aden, Taiz, Mukalla) in Cisco Packet Tracer. HQ runs 5 VLANs (IT, HR, Sales, Marketing, Servers) with EtherChannel trunks aggregating L2 to L3 switches, HSRP for per-VLAN gateway redundancy, and Rapid PVST STP with PortFast and BPDUGuard on all access ports. WAN links use Frame-Relay (PVCs) for two branches and PPP with CHAP authentication for the third. Routing via OSPF with default-information originate to push internet reachability to all sites. DHCP relay agents (ip helper-address) serve all VLANs. Layered ACLs restrict telnet and server ping access to the IT VLAN only, enforce per-service server policies (HTTP, DNS, DHCP), and apply differential internet rules — IT gets Google + Yahoo; all others get Google only. NAT/PAT provides internet access for all users; Static PAT exposes the internal web server (www.ultimate-stc.com) to external users through the ISP router.
+          </div>
+          <button class="read-more-btn" onclick="toggleDesc(this)">Read more ↓</button>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">CISCO IOS</span>
+          <span class="project-tag">OSPF</span>
+          <span class="project-tag">HSRP</span>
+          <span class="project-tag">VLANS</span>
+          <span class="project-tag">ETHERCHANNEL</span>
+          <span class="project-tag">FRAME-RELAY</span>
+          <span class="project-tag">PPP/CHAP</span>
+          <span class="project-tag">NAT/PAT</span>
+          <span class="project-tag">ACL</span>
+          <span class="project-tag">STP</span>
+        </div>
+
+      </div>
+
+      <!-- NET-2: ARP Poisoning -->
+      <div class="project-card">
+        <div class="project-meta">
+          <span>2025</span>
+          <span class="project-sep">·</span>
+          <span>🕒 Network Protocol</span>
+        </div>
+        <div class="project-title">ARP Poisoning Attack &amp; Detection (CS646)</div>
+        <div class="project-desc-wrap">
+          <div class="project-desc project-desc-clamped">
+            Built a 3-VM lab (Alice · Bob · Eve) in VirtualBox with bridged networking. Used tcpdump to capture ARP and Telnet cleartext traffic, then launched a full ARP poisoning MITM attack via Ettercap from the Kali attacker machine to intercept HTTP credentials. Deployed ARPWatch on Bob to monitor MAC–IP mapping anomalies and flag spoofing in real time.
+          </div>
+          <button class="read-more-btn" onclick="toggleDesc(this)">Read more ↓</button>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">ETTERCAP</span>
+          <span class="project-tag">ARPWATCH</span>
+          <span class="project-tag">TCPDUMP</span>
+          <span class="project-tag">KALI LINUX</span>
+        </div>
+
+      </div>
+
+      <!-- NET-3: Firewall & IDS -->
+      <div class="project-card">
+        <div class="project-meta">
+          <span>2025</span>
+          <span class="project-sep">·</span>
+          <span>🕒 Network Defense</span>
+        </div>
+        <div class="project-title">Network Security Architecture — Firewall &amp; IDS (CS646)</div>
+        <div class="project-desc-wrap">
+          <div class="project-desc project-desc-clamped">
+            Architected a 4-VM secure network: Ubuntu victim (ProFTPD 1.3.3c, Apache, SSH), Security Onion NIDS, pfSense firewall, and Kali Linux attacker. Launched three live attacks before hardening — Nmap service scan, Metasploit exploitation of ProFTPD backdoor achieving root shell, and Slowloris DoS opening 500 sockets against Apache. Configured pfSense rules to rate-limit DoS connections, block inbound FTP, enforce HTTPS-only browsing, and blacklist social media via FQDN aliases. Validated all attack vectors detected in Security Onion IDS alert dashboard.
+          </div>
+          <button class="read-more-btn" onclick="toggleDesc(this)">Read more</button>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">PFSENSE</span>
+          <span class="project-tag">SECURITY ONION</span>
+          <span class="project-tag">METASPLOIT</span>
+          <span class="project-tag">NMAP</span>
+          <span class="project-tag">SLOWLORIS</span>
+          <span class="project-tag">IDS/IPS</span>
+          <span class="project-tag">FIREWALL RULES</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Cybersecurity Projects -->
+  <section id="cyber-projects" style="padding-top: 20px;">
+    <div class="section-heading">
+      <span class="icon">&#x1F6E1;&#xFE0F;</span>
+      <h2>Cybersecurity Projects</h2>
+      <a class="see-all" href="https://github.com/chelsyshankirijob-del" target="_blank">View all projects</a>
+    </div>
+    <div class="projects-grid">
+
+      <!-- CYBER-1: Web Security Lab -->
+      <div class="project-card" style="grid-column: span 2;">
+        <div class="project-meta">
+          <span>2023 - 2024</span>
+          <span class="project-sep">.</span>
+          <span>&#x1F550; Web Security &amp; Cryptography</span>
+        </div>
+        <div class="project-title">Web Security Attack Lab — PKI, XSS &amp; Privilege Escalation (CS645)</div>
+        <div class="project-desc-wrap">
+          <div class="project-desc project-desc-clamped">
+            Two-semester applied security lab across cryptography, web attacks, and OS-level vulnerabilities. Built a self-signed CA with OpenSSL, signed X.509 certificates, and deployed an HTTPS server to observe browser trust chain behavior. Executed a full 6-task XSS attack chain on Elgg: cookie theft via netcat, forged XMLHttpRequest GET/POST to hijack profiles and friend lists, and a self-propagating Samy Worm replica that virally infected profiles. Also cracked Unix shadow hashes using rockyou.txt, exploited Set-UID privilege escalation via zsh, and demonstrated a PATH hijack to gain root via a misconfigured binary.
+          </div>
+          <button class="read-more-btn" onclick="toggleDesc(this)">Read more</button>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">OPENSSL</span>
+          <span class="project-tag">PKI / X.509</span>
+          <span class="project-tag">XSS</span>
+          <span class="project-tag">JAVASCRIPT</span>
+          <span class="project-tag">SET-UID</span>
+          <span class="project-tag">PASSWORD CRACKING</span>
+          <span class="project-tag">NETCAT</span>
+        </div>
+      </div>
+
+      <!-- CYBER-2: Rigby -->
+      <div class="project-card">
+        <div class="project-meta">
+          <span>2025</span>
+          <span class="project-sep">.</span>
+          <span>&#x1F550; AI &amp; Security</span>
+        </div>
+        <div class="project-title">Rigby — Secure AI Chatbot (NJIT Capstone)</div>
+        <div class="project-desc-wrap">
+          <div class="project-desc project-desc-clamped">
+            Secure AI-powered emotional support chatbot built with FastAPI and Groq LLM API. Applied security-by-design: token auth, CORS, Pydantic validation, FERPA-aligned privacy controls, and structured error handling to eliminate data leakage. Session-aware context recall with safe logging and environment-based secret management.
+          </div>
+          <button class="read-more-btn" onclick="toggleDesc(this)">Read more</button>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">FASTAPI</span>
+          <span class="project-tag">GROQ LLM</span>
+          <span class="project-tag">SECURITY-BY-DESIGN</span>
+          <span class="project-tag">FERPA</span>
+          <span class="project-tag">PYTHON</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="section-heading">
+      <span class="icon">&#x2699;&#xFE0F;</span>
+      <h2>Technical Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Cybersecurity</div>
+        <div class="skill-pills">
+          <span class="skill-pill highlight">Threat Detection</span>
+          <span class="skill-pill highlight">Incident Response</span>
+          <span class="skill-pill">Vulnerability Assessment</span>
+          <span class="skill-pill">SIEM Monitoring</span>
+          <span class="skill-pill">Access Control</span>
+          <span class="skill-pill highlight">IDS/IPS</span>
+          <span class="skill-pill">Firewall Config</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Security Tools</div>
+        <div class="skill-pills">
+          <span class="skill-pill highlight">Wireshark</span>
+          <span class="skill-pill">MITMProxy</span>
+          <span class="skill-pill highlight">tcpdump</span>
+          <span class="skill-pill highlight">Splunk</span>
+          <span class="skill-pill">Wazuh</span>
+          <span class="skill-pill">OSINT</span>
+          <span class="skill-pill">MITRE ATT&amp;CK</span>
+          <span class="skill-pill">OWASP</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Networking</div>
+        <div class="skill-pills">
+          <span class="skill-pill highlight">TCP/IP</span>
+          <span class="skill-pill">VLANs</span>
+          <span class="skill-pill">VPNs</span>
+          <span class="skill-pill">ACLs</span>
+          <span class="skill-pill">OSPF</span>
+          <span class="skill-pill">EIGRP</span>
+          <span class="skill-pill">STP</span>
+          <span class="skill-pill">NAT/PAT</span>
+          <span class="skill-pill">DHCP</span>
+          <span class="skill-pill">DNS</span>
+          <span class="skill-pill">Subnetting</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Programming &amp; Cloud</div>
+        <div class="skill-pills">
+          <span class="skill-pill highlight">Python</span>
+          <span class="skill-pill">Java</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">Bash</span>
+          <span class="skill-pill highlight">AWS IAM</span>
+          <span class="skill-pill">Docker</span>
+          <span class="skill-pill">Kubernetes</span>
+          <span class="skill-pill">CI/CD Security</span>
+          <span class="skill-pill">FastAPI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certs">
+    <div class="section-heading">
+      <span class="icon">&#x1F3C6;</span>
+      <h2>Certifications</h2>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-badge">&#x1F517;</div>
+        <div>
+          <div class="cert-name">Cisco Certified Network Associate</div>
+          <div class="cert-issuer">Cisco</div>
+        </div>
+        <div class="cert-date">Apr 2026</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">&#x2601;&#xFE0F;</div>
+        <div>
+          <div class="cert-name">AWS Certified Cloud Practitioner</div>
+          <div class="cert-issuer">Amazon Web Services</div>
+        </div>
+        <div class="cert-date">Nov 2025</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">&#x1F512;</div>
+        <div>
+          <div class="cert-name">Google Cybersecurity Professional</div>
+          <div class="cert-issuer">Google</div>
+        </div>
+        <div class="cert-date">Feb 2025</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge">&#x1F6E1;&#xFE0F;</div>
+        <div>
+          <div class="cert-name">CompTIA Security+ (SY0-701)</div>
+          <div class="cert-issuer">CompTIA</div>
+        </div>
+        <div class="cert-date cert-expected">Expected May 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="contact-box">
+      <h2>Let's work together.</h2>
+      <p>Have a role or project in mind? Let's build something secure together.</p>
+      <div class="contact-btns">
+        <a href="mailto:chelsyshankiri.job@gmail.com" class="btn-primary">Send an email</a>
+        <button class="btn-secondary" onclick="copyEmail()">
+          <span id="copy-icon2">Copy email address</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span>2026 Chelsy Shankiri. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/chelsyshankiri" target="_blank">LinkedIn</a>
+      <a href="https://github.com/chelsyshankirijob-del" target="_blank">GitHub</a>
+      <a href="mailto:chelsyshankiri.job@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleDesc(btn) {
+      const desc = btn.previousElementSibling;
+      const expanded = desc.classList.toggle('expanded');
+      btn.textContent = expanded ? 'Read less' : 'Read more';
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText('chelsyshankiri.job@gmail.com').then(() => {
+        const el = document.getElementById('copy-icon2');
+        if (el) { el.textContent = 'Copied!'; setTimeout(() => el.textContent = 'Copy email address', 2000); }
+      });
+    }
+
+    const input = document.getElementById('paletteInput');
+    const dropdown = document.getElementById('paletteDropdown');
+    const cmds = Array.from(document.querySelectorAll('.palette-cmd'));
+    let activeIdx = -1;
+
+    const actions = {
+      about:      () => { close(); scroll('about'); },
+      experience: () => { close(); scroll('experience'); },
+      projects:   () => { close(); scroll('projects'); },
+      cyber:      () => { close(); scroll('cyber-projects'); },
+      skills:     () => { close(); scroll('skills'); },
+      certs:      () => { close(); scroll('certs'); },
+      contact:    () => { close(); scroll('contact'); },
+      linkedin:   () => { close(); window.open('https://www.linkedin.com/in/chelsyshankiri', '_blank'); },
+      github:     () => { close(); window.open('https://github.com/chelsyshankirijob-del', '_blank'); },
+    };
+
+    function close() { dropdown.classList.remove('open'); input.value = ''; activeIdx = -1; }
+    function scroll(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+
+    input.addEventListener('focus', () => { dropdown.classList.add('open'); filterCmds(''); });
+    input.addEventListener('input', () => { dropdown.classList.add('open'); filterCmds(input.value); activeIdx = -1; });
+    input.addEventListener('keydown', e => {
+      const visible = cmds.filter(c => c.style.display !== 'none');
+      if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(activeIdx + 1, visible.length - 1); updateActive(visible); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = Math.max(activeIdx - 1, 0); updateActive(visible); }
+      else if (e.key === 'Enter' && activeIdx >= 0 && visible[activeIdx]) { const a = visible[activeIdx].dataset.action; if (actions[a]) actions[a](); }
+      else if (e.key === 'Escape') { close(); input.blur(); }
+    });
+    document.addEventListener('click', e => { if (!e.target.closest('.palette-wrap')) { dropdown.classList.remove('open'); activeIdx = -1; } });
+    cmds.forEach(cmd => { cmd.addEventListener('click', () => { const a = cmd.dataset.action; if (actions[a]) actions[a](); }); });
+
+    function filterCmds(query) {
+      const q = query.toLowerCase().trim();
+      cmds.forEach(cmd => {
+        const label = cmd.querySelector('.cmd-label').textContent.toLowerCase();
+        const desc  = cmd.querySelector('.cmd-desc').textContent.toLowerCase();
+        const match = !q || label.includes(q) || desc.includes(q);
+        cmd.style.display = match ? '' : 'none';
+        const next = cmd.nextElementSibling;
+        if (next && next.classList.contains('palette-sep')) next.style.display = match ? '' : 'none';
+      });
+    }
+    function updateActive(visible) { visible.forEach((c, i) => c.classList.toggle('active', i === activeIdx)); }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; } });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.project-card, .skill-group, .cert-card, .social-card, .exp-full-card, .edu-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(16px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
